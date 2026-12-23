@@ -1,0 +1,15 @@
+/-
+Copyright 2026 Skyler Niedzielski.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+-/
+module
+
+public import Palomar.Solution
+
+#print axioms AnisotropicFrechetGaugeBdry3DChallenge.abs_dtnPairing_taylor_le_and_hasDerivAt
+#print axioms AnisotropicFrechetGaugeBdry3DChallenge.nonlinear_aniso_dtn_first_order_eq_implies_gauge_3D_H1
+#print axioms AnisotropicFrechetGaugeBdry3DChallenge.nonlinear_aniso_dtn_solenoidal_uniqueness_and_recon_3D_H1
+#print axioms AnisotropicFrechetGaugeBdry3DChallenge.exists_isBdryShear
+#print axioms AnisotropicFrechetGaugeBdry3DChallenge.gauge_free_aniso_bdry_cofactor_recon_3D_H1
+#print axioms AnisotropicFrechetGaugeBdry3DChallenge.gauge_free_aniso_bdry_cofactor_and_metric_determination_3D_H1
+#print axioms AnisotropicFrechetGaugeBdry3DChallenge.gauge_orbit_bdry_value_nonuniqueness_and_tilted_witness_3D_H1

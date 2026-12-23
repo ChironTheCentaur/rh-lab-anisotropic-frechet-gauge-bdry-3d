@@ -1,0 +1,43 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "AnisotropicFrechetGaugeBdry3DChallenge.abs_dtnPairing_taylor_le_and_hasDerivAt",
+    "AnisotropicFrechetGaugeBdry3DChallenge.nonlinear_aniso_dtn_first_order_eq_implies_gauge_3D_H1",
+    "AnisotropicFrechetGaugeBdry3DChallenge.nonlinear_aniso_dtn_solenoidal_uniqueness_and_recon_3D_H1",
+    "AnisotropicFrechetGaugeBdry3DChallenge.exists_isBdryShear",
+    "AnisotropicFrechetGaugeBdry3DChallenge.gauge_free_aniso_bdry_cofactor_recon_3D_H1",
+    "AnisotropicFrechetGaugeBdry3DChallenge.gauge_free_aniso_bdry_cofactor_and_metric_determination_3D_H1",
+    "AnisotropicFrechetGaugeBdry3DChallenge.gauge_orbit_bdry_value_nonuniqueness_and_tilted_witness_3D_H1"
+  ],
+  "definition_names": [
+    "AnisotropicFrechetGaugeBdry3DChallenge.IsAnisoElliptic",
+    "AnisotropicFrechetGaugeBdry3DChallenge.IsMeasurableAnisoElliptic",
+    "AnisotropicFrechetGaugeBdry3DChallenge.IsBddSymmPert",
+    "AnisotropicFrechetGaugeBdry3DChallenge.H1Box3",
+    "AnisotropicFrechetGaugeBdry3DChallenge.H10Box3",
+    "AnisotropicFrechetGaugeBdry3DChallenge.h1AnisoBilin",
+    "AnisotropicFrechetGaugeBdry3DChallenge.h1GradNorm",
+    "AnisotropicFrechetGaugeBdry3DChallenge.IsWeakH1AnisoHarmonic",
+    "AnisotropicFrechetGaugeBdry3DChallenge.HasEqualWeakH1AnisoDtN",
+    "AnisotropicFrechetGaugeBdry3DChallenge.weakDtNVal",
+    "AnisotropicFrechetGaugeBdry3DChallenge.weakDtNValC",
+    "AnisotropicFrechetGaugeBdry3DChallenge.DtNFirstOrderVanishes",
+    "AnisotropicFrechetGaugeBdry3DChallenge.solProjM",
+    "AnisotropicFrechetGaugeBdry3DChallenge.saintVenantM",
+    "AnisotropicFrechetGaugeBdry3DChallenge.sharafutdinovRecon3D",
+    "AnisotropicFrechetGaugeBdry3DChallenge.traceRev3",
+    "AnisotropicFrechetGaugeBdry3DChallenge.fourierAnisoGauge",
+    "AnisotropicFrechetGaugeBdry3DChallenge.bdryCofactorMat",
+    "AnisotropicFrechetGaugeBdry3DChallenge.bdryCofactor2",
+    "AnisotropicFrechetGaugeBdry3DChallenge.bdryCofactorQuad",
+    "AnisotropicFrechetGaugeBdry3DChallenge.metricOfCond3D",
+    "AnisotropicFrechetGaugeBdry3DChallenge.IsHolderAtOnBox",
+    "AnisotropicFrechetGaugeBdry3DChallenge.bdryProbeEnergy",
+    "AnisotropicFrechetGaugeBdry3DChallenge.IsBdryShear",
+    "AnisotropicFrechetGaugeBdry3DChallenge.tiltedMat"
+  ],
+  "enable_diagnostics": true,
+  "max_memory_mb": 16384,
+  "timeout_seconds": 900
+}

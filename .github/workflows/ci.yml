@@ -1,0 +1,49 @@
+name: Verify AnisotropicFrechetGaugeBdry3D
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          $HOME/.elan/bin/elan toolchain install $(cat lean-toolchain)
+          $HOME/.elan/bin/elan default $(cat lean-toolchain)
+      - name: Fetch Mathlib olean cache
+        run: lake exe cache get
+      - name: Build AnisotropicFrechetGaugeBdry3D, Palomar.Solution, and AxiomAudit
+        run: lake build AnisotropicFrechetGaugeBdry3D Palomar.Solution AxiomAudit
+      - name: Verify zero sorry/admit/custom axioms and comparator alignment
+        run: |
+          python3 -c '
+          import pathlib, re, json, subprocess
+          def strip_lean_comments(s):
+              s = re.sub(r"/-(?:[^-]|-(?!/))*-/", "", s)
+              s = re.sub(r"--[^\n]*", "", s)
+              return s
+          for root in ["AnisotropicFrechetGaugeBdry3D.lean", "Palomar/Solution.lean", "AxiomAudit.lean", "MathlibExt"]:
+              p = pathlib.Path(root)
+              files = [p] if p.is_file() else list(p.rglob("*.lean"))
+              for f in files:
+                  code = strip_lean_comments(f.read_text(encoding="utf-8"))
+                  assert not re.search(r"\b(sorry|admit|native_decide)\b", code), f"Forbidden token in {f}"
+                  assert not re.search(r"^\s*axiom\s+", code, re.M), f"Custom axiom in {f}"
+          out = subprocess.check_output(["lake", "env", "lean", "AxiomAudit.lean"], text=True)
+          print(out)
+          assert "sorryAx" not in out, "sorryAx found in AxiomAudit!"
+          cfg = json.load(open("comparator.json"))
+          sol = open("Palomar/Solution.lean").read()
+          chal = open("Palomar/Challenge.lean").read()
+          for thm in cfg["theorem_names"]:
+              short = thm.split(".")[-1]
+              assert f"theorem {short}" in chal, f"Missing in Challenge: {short}"
+              assert f"theorem {short}" in sol, f"Missing in Solution: {short}"
+          print("All", len(cfg["theorem_names"]), "comparator theorems verified.")
+          '

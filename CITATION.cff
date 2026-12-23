@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+title: "Fréchet Derivative of the Nonlinear Weak H¹(Q_L) 3D Anisotropic DtN Map and Gauge-Free Lee–Uhlmann Boundary Cofactor Recovery (Lean 4)"
+authors:
+  - family-names: Niedzielski
+    given-names: Skyler
+license: Apache-2.0
+repository-code: "https://github.com/ChironTheCentaur/rh-lab-anisotropic-frechet-gauge-bdry-3d"
+date-released: "2026-12-23"

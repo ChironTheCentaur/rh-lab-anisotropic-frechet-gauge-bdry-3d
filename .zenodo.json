@@ -1,0 +1,22 @@
+{
+  "title": "Fr\u00e9chet Derivative of the Nonlinear Weak H\u00b9(Q_L) 3D Anisotropic DtN Map and Gauge-Free Lee\u2013Uhlmann Boundary Cofactor Recovery (Lean 4)",
+  "upload_type": "software",
+  "description": "Machine-checked Lean 4.36.0 formalization of the quantitative O(t\u00b2) Fr\u00e9chet derivative of the nonlinear weak H\u00b9(Q_L) 3D anisotropic DtN map, nonlinear-to-Sharafutdinov gauge characterization and solenoidal reconstruction, explicit smooth boundary-fixing cube shears, gauge-free Lee\u2013Uhlmann boundary cofactor and boundary metric reconstruction/determination without normalizations, and sharpness non-uniqueness of full boundary values.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Calderon problem",
+    "anisotropic conductivity",
+    "Dirichlet-to-Neumann map",
+    "Frechet derivative",
+    "Lee-Uhlmann",
+    "Sharafutdinov",
+    "tensor tomography",
+    "formal verification"
+  ]
+}

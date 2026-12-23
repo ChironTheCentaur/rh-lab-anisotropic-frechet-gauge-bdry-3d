@@ -1,0 +1,18 @@
+THIRD-PARTY NOTICES
+
+This repository contains 341 Lean 4 modules under `MathlibExt/`.
+- 328 modules are original work by Skyler Niedzielski (Copyright 2026), licensed under the Apache License, Version 2.0 (see `LICENSE`).
+- 13 modules are derived from upstream `facebookresearch/atlas-lean` (Copyright 2026 Meta Platforms, Inc. and affiliates / ATLAS Formalization Project), licensed under the Apache License, Version 2.0 (see `LICENSE.atlas`):
+- `MathlibExt/Analysis/BeurlingAhlfors.lean`
+- `MathlibExt/Analysis/Complex/ComplexHessian.lean`
+- `MathlibExt/Analysis/Fourier/DFTMatrix.lean`
+- `MathlibExt/Analysis/Fourier/PoissonSummation.lean`
+- `MathlibExt/Analysis/InnerProductSpace/BilateralShiftOperator.lean`
+- `MathlibExt/Analysis/InnerProductSpace/CompactFiniteRankApprox.lean`
+- `MathlibExt/Analysis/InnerProductSpace/CourantFischer.lean`
+- `MathlibExt/Analysis/InnerProductSpace/PeierlsKlein.lean`
+- `MathlibExt/Analysis/InnerProductSpace/SchurHorn.lean`
+- `MathlibExt/Analysis/Normed/Operator/Compact/RieszSchauder.lean`
+- `MathlibExt/Geometry/SpherePackingDensityFour.lean`
+- `MathlibExt/LinearAlgebra/LidskiiInequality.lean`
+- `MathlibExt/QuantumInformation/Finite/QuantumFourierTransform.lean`

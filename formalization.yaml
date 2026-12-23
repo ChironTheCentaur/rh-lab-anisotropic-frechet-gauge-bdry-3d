@@ -1,0 +1,50 @@
+schema_version: "0.4"
+
+title: "Fréchet Derivative of the Nonlinear Weak H¹(Q_L) 3D Anisotropic DtN Map and Gauge-Free Lee–Uhlmann Boundary Cofactor Recovery"
+authors:
+  - name: "Skyler Niedzielski"
+    github: "ChironTheCentaur"
+license: "Apache-2.0"
+
+description: >
+  Standalone Lean 4.36.0 formalization of two nonlinear 3D anisotropic Calderón results on the
+  cube Q_L = (-L/2, L/2]³ in the non-vacuous Hilbert Sobolev energy space H¹(Q_L):
+  (1) Differentiability with an explicit quantitative O(t²) Taylor remainder bound for the
+  nonlinear weak H¹ Dirichlet-to-Neumann (DtN) pairing t ↦ ⟨Λ_{A₀ + t H} G, K⟩ at any bounded
+  measurable uniformly elliptic background A₀ and bounded measurable symmetric perturbation H,
+  bridging first-order agreement of the nonlinear DtN maps at A₀ = I₃ directly to Sharafutdinov
+  solenoidal tensor tomography (infinitesimal diffeomorphism gauge characterization, solenoidal L²
+  uniqueness, and closed-form reconstruction from t-derivatives on three harmonic CGO probes);
+  (2) Gauge-free Lee–Uhlmann boundary cofactor reconstruction and uniqueness at any point
+  p₀ = (x₀, -L/2) of the open bottom face for merely continuous uniformly elliptic conductivities
+  Hölder continuous at p₀ — removing both boundary normalizations (A_{T2} = 0 and det A_T = 1) via
+  an explicit global C∞ boundary-fixing cube shear Φ — proving convergence of explicit oscillating
+  probe DtN energies to roughTanMass * √(bdryCofactorQuad A p₀ ξ), determination of the boundary
+  cofactor A₂₂ A_T - A_{T2} A_{2T} and tangential block of the boundary metric (det A) A⁻¹,
+  sharpness non-uniqueness of the full matrix value A(p₀), and a concrete unnormalized tilted
+  witness. Boundary theorems recover one point invariant on the bottom face (no normal derivatives
+  or interior recovery); derivative theorems concern first-order directions at a fixed background;
+  global 3D smooth anisotropic uniqueness up to diffeomorphism remains open and is not claimed.
+
+sources:
+  - type: paper
+    title: "Determining anisotropic real-analytic conductivities by boundary measurements"
+    authors:
+      - "John M. Lee"
+      - "Gunther Uhlmann"
+    year: 1989
+    doi: "10.1002/cpa.3160420804"
+    relationship: adapts
+    notes: "Gauge-free C^{0,α} boundary cofactor and tangential boundary metric reconstruction and uniqueness on the cube via an explicit boundary-fixing shear in weak H¹(Q_L), with sharpness non-uniqueness of the full boundary matrix."
+  - type: book
+    title: "Integral Geometry of Tensor Fields"
+    authors:
+      - "Vladimir A. Sharafutdinov"
+    year: 1994
+    doi: "10.1515/9783110900095"
+    relationship: adapts
+    notes: "Connects the Fréchet derivative of the nonlinear weak H¹(Q_L) anisotropic DtN map at I₃ to solenoidal projection, Saint-Venant tensor vanishing, infinitesimal diffeomorphism gauges, and closed-form solenoidal reconstruction."
+
+verification:
+  type: lean4-comparator
+  config: comparator.json
