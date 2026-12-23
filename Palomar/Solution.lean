@@ -421,24 +421,27 @@ private lemma weakDtNVal_eq_dtnPairing {L c C : ℝ} (hL : 0 < L) (hc : 0 < c) {
       MathlibExt.Analysis.Scattering.SmoothAnisotropicFrechetAndGaugeBdry3D.dtnPairing L A G' H' := by
   let u := MathlibExt.Analysis.Scattering.BoxSobolevH1DtNMeasurable3D.weakAnisoDirichletLiftMeas
     hL hc hE G'
-  have hu_spec : IsWeakH1AnisoHarmonic L A u.1 ∧ u.1 - G'.1 ∈ H10Box3 L :=
-    ⟨(isWeakHarmonic_iff hL A u.1).mpr ⟨u.2,
+  let G0 : H1Ambient L := G'.1
+  let u0 : H1Ambient L := u.1
+  have hu_spec : IsWeakH1AnisoHarmonic L A u0 ∧ u0 - G0 ∈ H10Box3 L :=
+    ⟨(isWeakHarmonic_iff hL A u0).mpr ⟨u.2,
         MathlibExt.Analysis.Scattering.BoxSobolevH1DtNMeasurable3D.weakAnisoDirichletLiftMeas_harmonic
           hL hc hE G'⟩,
       (mem_H10Box3_iff hL _).mpr ⟨(u - G').2,
         MathlibExt.Analysis.Scattering.BoxSobolevH1DtNMeasurable3D.weakAnisoDirichletLiftMeas_sub_mem
           hL hc hE G'⟩⟩
-  have hex : ∃! U : H1Ambient L, IsWeakH1AnisoHarmonic L A U ∧ U - G'.1 ∈ H10Box3 L := by
-    refine ⟨u.1, hu_spec, ?_⟩
+  have hex : ∃! U : H1Ambient L, IsWeakH1AnisoHarmonic L A U ∧ U - G0 ∈ H10Box3 L := by
+    refine ⟨u0, hu_spec, ?_⟩
     rintro V ⟨hV_harm, hV_sub⟩
     obtain ⟨hV_mem, hV_h⟩ := (isWeakHarmonic_iff hL A V).mp hV_harm
     obtain ⟨_, hV_0⟩ := (mem_H10Box3_iff hL _).mp hV_sub
     exact congrArg Subtype.val
       (MathlibExt.Analysis.Scattering.BoxSobolevH1DtNMeasurable3D.weakAnisoDirichletLiftMeas_unique
         hL hc hE hV_0 hV_h)
+  change weakDtNVal L A G0 H'.1 = _
   unfold weakDtNVal
   rw [dif_pos hex]
-  have hch : hex.choose = u.1 := (hex.choose_spec.2 u.1 hu_spec).symm
+  have hch : hex.choose = u0 := (hex.choose_spec.2 u0 hu_spec).symm
   rw [hch]
   rw [MathlibExt.Analysis.Scattering.SmoothAnisotropicFrechetAndGaugeBdry3D.dtnPairing_eq hL hc hE G' H']
   rfl
@@ -579,7 +582,7 @@ private lemma bdryProbeEnergy_eq {L c C : ℝ} (hL : 0 < L) (hc : 0 < c) {A : An
     bdryProbeEnergy L A x₀ ξ s =
       MathlibExt.Analysis.Scattering.SmoothAnisotropicFrechetAndGaugeBdry3D.bdryProbeEnergy
         hL hc hA hE x₀ ξ s := by
-  have hEm := MathlibExt.Analysis.Scattering.BoxSobolevH1DtNMeasurable3D.isMeasurableAnisoElliptic_of_continuous hA hE
+  have hEm := MathlibExt.Analysis.Scattering.BoxSobolevH1DtNMeasurable3D.isMeasurableAnisoElliptic_of_continuous (L := L) hA hE
   have hcos : ContDiff ℝ 1 (MathlibExt.Analysis.Scattering.RoughAnisotropicCalderon3D.roughWkbCosBdry L (L / 2) x₀ ξ s) :=
     (MathlibExt.Analysis.Scattering.RoughAnisotropicCalderon3D.contDiff_roughWkbCosBdry L (L / 2) x₀ ξ s).of_le (by norm_num)
   have hsin : ContDiff ℝ 1 (MathlibExt.Analysis.Scattering.RoughAnisotropicCalderon3D.roughWkbSinBdry L (L / 2) x₀ ξ s) :=
@@ -676,11 +679,11 @@ theorem nonlinear_aniso_dtn_solenoidal_uniqueness_and_recon_3D_H1 {L M : ℝ} (h
       MathlibExt.Analysis.Scattering.SmoothAnisotropicFrechetAndGaugeBdry3D.nonlinear_aniso_dtn_solenoidal_uniqueness_3D_H1
         hL hM hH hsym hsupp (dtNFirstOrderVanishes_toExt hL hH hfirst) hsol,
     fun {ξ} hξ b hb2 => ?_⟩
-  rw [← MathlibExt.Analysis.Scattering.SmoothAnisotropicFrechetAndGaugeBdry3D.nonlinear_aniso_dtn_solenoidal_recon_3D_H1
-    hL hM hH hsym hsupp hξ b hb2]
-  congr 1
-  funext r
-  congr 1
+  refine Eq.trans ?_
+    (MathlibExt.Analysis.Scattering.SmoothAnisotropicFrechetAndGaugeBdry3D.nonlinear_aniso_dtn_solenoidal_recon_3D_H1
+      hL hM hH hsym hsupp hξ b hb2)
+  refine congrArg (sharafutdinovRecon3D 2 b) (funext fun r =>
+    congrArg (fun z => (-(((Real.pi : ℂ) ^ 2) * ((‖ξ‖ ^ 2 : ℝ) : ℂ)))⁻¹ * z) ?_)
   have hu2 : ContDiff ℝ 1 (cgoHarmWave2 ξ (probeOrthDir b r)) :=
     MathlibExt.Analysis.Scattering.LinearizedAnisotropicCalderonTensorTomography3D.contDiff_cgoHarmWave _ 1
   have hu1 : ContDiff ℝ 1 (cgoHarmWave1 ξ (probeOrthDir b r)) :=
@@ -763,7 +766,7 @@ theorem gauge_free_aniso_bdry_cofactor_and_metric_determination_3D_H1 {L c C α 
       (hasEqualWeakH1AnisoDtN_toExt hL hc hA₁ hA₂ hE₁ hE₂ hDtN)⟩
 
 theorem gauge_orbit_bdry_value_nonuniqueness_and_tilted_witness_3D_H1 :
-    (∀ {L c C : ℝ} (hL : 0 < L), 0 < c → ∀ {A : AnisoMatR 3},
+    (∀ {L c C : ℝ}, 0 < L → 0 < c → ∀ {A : AnisoMatR 3},
       (∀ i j : Fin 3, Continuous (fun x => A x i j)) → IsAnisoElliptic c C A →
       ∀ {x₀ : R2}, |x₀ 0| < L / 2 → |x₀ 1| < L / 2 →
       ∃ (c' C' : ℝ) (_ : 0 < c') (B : AnisoMatR 3),

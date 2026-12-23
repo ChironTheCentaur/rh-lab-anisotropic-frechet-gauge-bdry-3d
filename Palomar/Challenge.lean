@@ -407,7 +407,7 @@ with identical weak `H¹` DtN map and identical boundary cofactor at `p₀` yet 
 (2) `tiltedMat = !![2, 0, 1; 0, 1, 1; 1, 1, 3]` satisfies all hypotheses of the gauge-free boundary
 theorems while violating both `A_{T2} = 0` and `det A_T = 1`, with boundary cofactor `!![5, -1; -1, 2]`. -/
 theorem gauge_orbit_bdry_value_nonuniqueness_and_tilted_witness_3D_H1 :
-    (∀ {L c C : ℝ} (hL : 0 < L), 0 < c → ∀ {A : AnisoMatR 3},
+    (∀ {L c C : ℝ}, 0 < L → 0 < c → ∀ {A : AnisoMatR 3},
       (∀ i j : Fin 3, Continuous (fun x => A x i j)) → IsAnisoElliptic c C A →
       ∀ {x₀ : R2}, |x₀ 0| < L / 2 → |x₀ 1| < L / 2 →
       ∃ (c' C' : ℝ) (_ : 0 < c') (B : AnisoMatR 3),
