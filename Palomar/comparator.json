@@ -37,7 +37,10 @@
     "AnisotropicFrechetGaugeBdry3DChallenge.IsBdryShear",
     "AnisotropicFrechetGaugeBdry3DChallenge.tiltedMat"
   ],
-  "enable_diagnostics": true,
-  "max_memory_mb": 16384,
-  "timeout_seconds": 900
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
 }

@@ -38,7 +38,7 @@ jobs:
           out = subprocess.check_output(["lake", "env", "lean", "AxiomAudit.lean"], text=True)
           print(out)
           assert "sorryAx" not in out, "sorryAx found in AxiomAudit!"
-          cfg = json.load(open("comparator.json"))
+          cfg = json.load(open("Palomar/comparator.json"))
           sol = open("Palomar/Solution.lean").read()
           chal = open("Palomar/Challenge.lean").read()
           for thm in cfg["theorem_names"]:

@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Frechet Derivative of the Nonlinear Weak H^1(Q_L) 3D Anisotropic DtN Map and Gauge-Free Lee-Uhlmann Boundary Cofactor Recovery
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization in the non-vacuous Hilbert Sobolev space H^1(Q_L) on the 3D cube Q_L = (-L/2, L/2]^3: (1) exact quantitative O(t^2) Taylor remainder bound and differentiability at t = 0 of the nonlinear weak H^1 Dirichlet-to-Neumann (DtN) pairing t |-> <Lambda_{A_0 + t H} G, K> for any bounded measurable uniformly elliptic background A_0 and bounded measurable symmetric perturbation H, bridging first-order nonlinear DtN agreement at A_0 = I_3 directly to Sharafutdinov solenoidal tensor tomography (infinitesimal diffeomorphism gauge characterization, solenoidal L^2 uniqueness, and closed-form reconstruction from t-derivatives on three harmonic CGO probes); (2) gauge-free Lee-Uhlmann boundary cofactor reconstruction and uniqueness at any point p_0 = (x_0, -L/2) of the open bottom face for merely continuous uniformly elliptic conductivities Holder continuous at p_0, removing both boundary normalizations (A_{T2} = 0 and det A_T = 1) via an explicit global C^infty boundary-fixing cube shear, paired with sharpness non-uniqueness of the full boundary matrix A(p_0) and a concrete unnormalized tilted witness.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.AP
+  - math.FA
+  - math.DG
+  msc2020:
+  - 35R30
+  - 35J15
+  - 53C65
+sources:
+- title: Determining anisotropic real-analytic conductivities by boundary measurements
+  authors:
+  - John M. Lee
+  - Gunther Uhlmann
+  type: paper
+  location: Communications on Pure and Applied Mathematics 42 (1989), no. 8, 1097-1112; doi:10.1002/cpa.3160420804
+  relationship: adapts
+  author_endorsement: n/a
+  note: Proves gauge-free C^{0,alpha} boundary cofactor and tangential boundary metric (det A) A^{-1} reconstruction and uniqueness at any interior point of the bottom face of the cube Q_L in weak H^1(Q_L) via an explicit global C^infty boundary-fixing shear, without assuming A_{T2} = 0 or det A_T = 1, together with sharpness non-uniqueness of A(p_0). Recovers a single point invariant on the bottom face (no normal derivatives or interior recovery).
+- title: Integral Geometry of Tensor Fields
+  authors:
+  - Vladimir A. Sharafutdinov
+  type: book
+  location: VSP, Utrecht, 1994; doi:10.1515/9783110900095
+  relationship: adapts
+  author_endorsement: n/a
+  note: Bridges the Frechet derivative of the nonlinear weak H^1(Q_L) anisotropic DtN map at A_0 = I_3 to solenoidal projection, Saint-Venant tensor vanishing, infinitesimal diffeomorphism gauges, solenoidal L^2 uniqueness, and closed-form reconstruction from three harmonic CGO probes.
+completeness:
+  scope: complete
+  note: All seven compared theorem proofs in Palomar/Solution.lean and all supporting theorems in SmoothAnisotropicFrechetAndGaugeBdry3D.lean compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Formalized quantitative O(t^2) Taylor remainder and Frechet derivative of the measurable weak H^1 anisotropic DtN pairing, nonlinear-to-Sharafutdinov harmonic CGO bridge, explicit C^infty boundary-fixing cube shear via Banach contraction on horizontal slices, gauge-free Holder boundary cofactor and metric reconstruction/uniqueness, gauge-orbit boundary value non-uniqueness, and tiltedMat witness.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents. Supporting files under MathlibExt/ include 13 verbatim Apache-2.0 modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+fidelity:
+  divergences: None between Palomar.Challenge and Palomar.Solution. Scope is explicitly limited to one boundary point invariant (no normal derivatives or interior recovery) and first-order directions at a fixed background (not nonlinear local uniqueness); global 3D smooth anisotropic Calderon uniqueness up to diffeomorphism remains open and is not claimed.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry and strictly standard axioms.
+alignment:
+  namespace: AnisotropicFrechetGaugeBdry3DChallenge
+  statements:
+  - source: Quantitative O(t^2) Taylor bound and Frechet differentiability of the nonlinear weak H^1(Q_L) anisotropic DtN pairing
+    lean: AnisotropicFrechetGaugeBdry3DChallenge.abs_dtnPairing_taylor_le_and_hasDerivAt
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to SmoothAnisotropicFrechetAndGaugeBdry3D.abs_dtnPairing_taylor_le and hasDerivAt_dtnPairing.
+  - source: First-order agreement of nonlinear weak H^1 DtN maps at I_3 forces infinitesimal diffeomorphism gauge and Saint-Venant vanishing
+    lean: AnisotropicFrechetGaugeBdry3DChallenge.nonlinear_aniso_dtn_first_order_eq_implies_gauge_3D_H1
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to SmoothAnisotropicFrechetAndGaugeBdry3D.nonlinear_aniso_dtn_first_order_eq_implies_gauge_3D_H1.
+  - source: Solenoidal L^2 uniqueness and closed-form Sharafutdinov reconstruction from t-derivatives of the nonlinear weak H^1 DtN map
+    lean: AnisotropicFrechetGaugeBdry3DChallenge.nonlinear_aniso_dtn_solenoidal_uniqueness_and_recon_3D_H1
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to SmoothAnisotropicFrechetAndGaugeBdry3D.nonlinear_aniso_dtn_solenoidal_uniqueness_3D_H1 and nonlinear_aniso_dtn_solenoidal_recon_3D_H1.
+  - source: Explicit global C^infty boundary-fixing cube shear diffeomorphism with prescribed shear Jacobian at p_0
+    lean: AnisotropicFrechetGaugeBdry3DChallenge.exists_isBdryShear
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to SmoothAnisotropicFrechetAndGaugeBdry3D.exists_isBdryShear.
+  - source: Gauge-free Holder boundary cofactor reconstruction from explicit oscillating probe weak H^1 DtN energies
+    lean: AnisotropicFrechetGaugeBdry3DChallenge.gauge_free_aniso_bdry_cofactor_recon_3D_H1
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to SmoothAnisotropicFrechetAndGaugeBdry3D.gauge_free_aniso_bdry_cofactor_recon_3D_H1.
+  - source: Gauge-free Lee-Uhlmann boundary cofactor and tangential boundary metric determination in weak H^1(Q_L)
+    lean: AnisotropicFrechetGaugeBdry3DChallenge.gauge_free_aniso_bdry_cofactor_and_metric_determination_3D_H1
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to SmoothAnisotropicFrechetAndGaugeBdry3D.gauge_free_aniso_bdry_cofactor_determination_3D_H1 and gauge_free_aniso_bdry_metric_determination_3D_H1.
+  - source: Sharpness non-uniqueness of full boundary values under boundary-fixing shears and concrete unnormalized tiltedMat witness
+    lean: AnisotropicFrechetGaugeBdry3DChallenge.gauge_orbit_bdry_value_nonuniqueness_and_tilted_witness_3D_H1
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to SmoothAnisotropicFrechetAndGaugeBdry3D.gauge_orbit_bdry_value_nonuniqueness_3D_H1 and tiltedMat_witness.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes 13 verbatim upstream Apache-2.0 helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+related_formalizations: []
